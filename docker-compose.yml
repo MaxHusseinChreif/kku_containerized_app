@@ -1,0 +1,14 @@
+services:
+  maximo-web:
+    image: hchreif/maximo-web-app
+    ports:
+      - "8080:80"
+    environment:
+      APP_SERVER_IP: "${APP_SERVER_IP:-http://10.3.60.200:8080/}"
+      APP_SERVER_IP_2: "${APP_SERVER_IP_2:-http://10.3.60.200:8080/maximo/}"
+      APP_IMAGE_PATH: "${APP_IMAGE_PATH:-}"
+      APP_API_PREFIX: "${APP_API_PREFIX:-maximo/api/}"
+      APP_SITE_KEY: "${APP_SITE_KEY:-6LdUoXMrAAAAAMTX0hKC8iB7LFiwViM6b48e4rqe}"
+      APP_SECRET_KEY: "${APP_SECRET_KEY:-6LdUoXMrAAAAABklRRQtOIyUXPiYd4zYfucxzEkM}"
+      APP_MAXADMIN_KEY: "${APP_MAXADMIN_KEY:-5qkkgji831cdqmqg9nn00klp11oqa9aqg1ro5bbq}"
+    restart: unless-stopped
